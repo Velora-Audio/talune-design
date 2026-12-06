@@ -223,6 +223,7 @@
     "playerAction": 32,
     "nowPlayingCover": 572,
     "lyricsPanel": 560,
+    "playerBlur": 24,
     "contextMenu": 280,
     "visualizer": 160
   },
