@@ -2,19 +2,26 @@
 
 ## Fase 1 — Tokens
 
-- JSON canônico.
-- Contraste validado.
-- Geradores Windows, Apple e Android.
+- JSON canônico v3.
+- Overrides por plataforma.
+- Contraste validado no gerador.
+- Geradores de artefatos de token e exportação CSS para o cliente.
 
 ## Fase 2 — Componentes
 
-- Botão, capa, badge, linha de faixa.
-- Estados hover, pressed, focus e disabled.
-- Variante TV.
+- Kit especificado: 33 componentes com estados.
+- Implementação única em Svelte 5 sobre Tauri 2, nos cinco alvos.
+- Variante TV com foco ampliado.
 
 ## Fase 3 — Assets
 
 - Ícones.
 - Logo.
 - Splash por plataforma.
-- Licença da fonte display.
+- Fonte display: Geist 700, decisão fechada.
+
+## Fase 4 — Validação
+
+- Galeria no CI.
+- Contraste automatizado em PR.
+- Validação de medidas de iOS no cliente.
