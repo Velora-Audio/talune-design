@@ -1,53 +1,35 @@
 # Talune Design
 
-> Repositório privado: https://github.com/Velora-Audio/talune-design
+> Os tokens são copiados para o [talune-app](https://github.com/Velora-Audio/talune-app) com `npm run sync:tokens`.
 
 Fonte única de tokens, tipografia, cor, movimento e assets do Talune.
 
-## Estado
-
-Tokens v3 definidos; geradores e exportação CSS implementados (`generators/`,
-`generated/`). Kit de componentes em `docs/specs/components.md`.
-
 ## Estrutura
 
-```
-tokens/      JSON canônico (`tokens/talune.tokens.json` + overrides em `tokens/platform/`)
-assets/      ícones, logos e splash
-generators/  `gen_tokens.py` (XAML/Swift/Compose), `gen_css.py` (CSS), `validate.py`
-generated/   `tokens.css`, `fonts.css` (consumidos pelo app via `client/scripts/sync-tokens.mjs`)
-docs/        princípios, tokens e acessibilidade
-```
+| Caminho | Papel |
+| --- | --- |
+| `tokens/` | JSON canônico (`talune.tokens.json`) |
+| `assets/` | ícones, logos e fontes |
+| `generators/` | geração e validação dos tokens |
+| `generated/` | `tokens.css` e `fonts.css` |
+| `docs/` | princípios, cor, tipografia, movimento e acessibilidade |
 
 ## Uso
 
-Cada app gera seus artefatos a partir de `tokens/talune.tokens.json`:
+`generated/` é copiado para o app, não é dependência. Nenhuma tela declara
+cor literal.
 
-- Windows: `ResourceDictionary` XAML.
-- Apple: Swift `Color`/`Font` extensions.
-- Android: Compose theme.
-- Web/Svelte (Talune): `tokens.css` + `fonts.css` de `generated/`, via
-  `client/scripts/sync-tokens.mjs` no talune-app (cópia vendorizada, não
-  dependência).
+Para regenerar:
 
-Nenhum app declara cor literal.
+```sh
+python generators/gen_css.py
+python generators/validate.py
+```
 
 ## Documentação
 
-- [Arquitetura](docs/architecture.md)
-- [Rota](docs/route.md)
-- [Status](docs/status.md)
-- [Roadmap](docs/roadmap.md)
-- [Tokens](docs/tokens.md)
-- [Cor](docs/color.md)
-- [Tipografia](docs/typography.md)
-- [Movimento](docs/motion.md)
-- [Acessibilidade](docs/accessibility.md)
-- [UI/UX](docs/specs/ui-ux.md)
-- [Referência visual](docs/specs/visual-reference.md)
-- [Componentes](docs/specs/components.md)
-- [ADR 0001](docs/adr/0001-tokens-source.md)
+[docs/README.md](docs/README.md).
 
 ## Licença
 
-Proprietária. Ver [LICENSE](LICENSE).
+FSL-1.1-ALv2 (source-available; cada versão vira Apache 2.0 dois anos após publicada). Ver [LICENSE](LICENSE). As fontes Geist seguem a SIL OFL 1.1.
