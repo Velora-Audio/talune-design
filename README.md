@@ -6,14 +6,16 @@ Fonte única de tokens, tipografia, cor, movimento e assets do Talune.
 
 ## Estado
 
-Tokens iniciais definidos. Nenhum gerador nem componente implementado.
+Tokens v3 definidos; geradores e exportação CSS implementados (`generators/`,
+`generated/`). Kit de componentes em `docs/specs/components.md`.
 
 ## Estrutura
 
 ```
-tokens/      JSON canônico
+tokens/      JSON canônico (`tokens/talune.tokens.json` + overrides em `tokens/platform/`)
 assets/      ícones, logos e splash
-generators/  geração para XAML, Swift e Compose
+generators/  `gen_tokens.py` (XAML/Swift/Compose), `gen_css.py` (CSS), `validate.py`
+generated/   `tokens.css`, `fonts.css` (consumidos pelo app via `client/scripts/sync-tokens.mjs`)
 docs/        princípios, tokens e acessibilidade
 ```
 
@@ -24,6 +26,9 @@ Cada app gera seus artefatos a partir de `tokens/talune.tokens.json`:
 - Windows: `ResourceDictionary` XAML.
 - Apple: Swift `Color`/`Font` extensions.
 - Android: Compose theme.
+- Web/Svelte (Talune): `tokens.css` + `fonts.css` de `generated/`, via
+  `client/scripts/sync-tokens.mjs` no talune-app (cópia vendorizada, não
+  dependência).
 
 Nenhum app declara cor literal.
 
